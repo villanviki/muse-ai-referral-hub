@@ -1,1 +1,70 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Muse AI Referral Hub</title><meta http-equiv="refresh" content="0; url=https://muse.ai/s/meuse-ai-referral-hub-sxr6xfxtuhxv6xl0/J5y2XSxLBpAZy1TNgbXxfRSo5RHOmuIzUMKSutLbjBo"></head><body><p>Opening Muse AI Referral Hub... <a href="https://muse.ai/s/meuse-ai-referral-hub-sxr6xfxtuhxv6xl0/J5y2XSxLBpAZy1TNgbXxfRSo5RHOmuIzUMKSutLbjBo">Click here</a></p><script>location.replace("https://muse.ai/s/meuse-ai-referral-hub-sxr6xfxtuhxv6xl0/J5y2XSxLBpAZy1TNgbXxfRSo5RHOmuIzUMKSutLbjBo")</script></body></html>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Muse AI Referral Hub — Free Referral Codes</title>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1026;color:#eef1ff}
+.wrap{max-width:900px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:34px;margin:10px 0 6px}.sub{color:#aab3d6;margin:0 0 18px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+input{flex:1;min-width:200px;padding:12px 14px;border-radius:12px;border:1px solid #2a3468;background:#131a3d;color:#fff}
+a.btn,button{padding:12px 16px;border-radius:12px;border:0;background:#6c5cff;color:#fff;text-decoration:none;font-weight:600;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:#151d42;border:1px solid #27306b;border-radius:16px;padding:16px}
+.code{font-size:26px;font-weight:800;letter-spacing:2px}
+.meta{color:#aab3d6;font-size:13px;margin:8px 0 12px;line-height:1.5}
+.copy{width:100%}
+.note{color:#8f99c4;font-size:13px;margin-top:22px;line-height:1.6}
+</style></head><body><div class="wrap">
+<h1>Muse AI Referral Hub</h1>
+<p class="sub">Free community referral codes. Copy a code and redeem within 48 hours of joining. Codes update automatically from GitHub.</p>
+<div class="bar">
+<input id="q" placeholder="Search code or user...">
+<a class="btn" href="https://github.com/villanviki/muse-ai-referral-hub/issues/new?title=%5BShare%5D%20Muse%20invite%20code%20YOURCODE&body=Sharing%20my%20Muse%20invite%20code%3A%20YOURCODE%0A%0ARedeem%20in%20Settings%20within%2048%20hours.%20Free%20to%20redeem%2C%20please%20do%20not%20pay%20anyone%20for%20a%20code." target="_blank" rel="noopener">+ Submit Your Code</a>
+<a class="btn" href="https://t.me/museaireferralhub" target="_blank" rel="noopener">Telegram</a>
+</div>
+<p class="sub" id="count">Loading codes...</p>
+<div class="grid" id="grid"></div>
+<p class="note">How to redeem: join Muse, then Settings &gt; Redeem referral code (app) or Settings &gt; General &gt; Usage &gt; Redeem invite code (web), within 48 hours. Never pay anyone for a code. Community-run, not officially affiliated with Muse AI.</p>
+</div>
+<script>
+const REPO='villanviki/muse-ai-referral-hub';
+let items=[];
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function extract(issue){
+  const text=(issue.title+'\n'+(issue.body||''));
+  const m=text.match(/invite code[:\s]*\*?\*?([A-Z0-9]{6})\b/i)||text.match(/\b([A-Z0-9]{6})\b/);
+  return m?m[1].toUpperCase():null;
+}
+function left(created){
+  const end=new Date(created).getTime()+48*3600*1000;
+  const ms=end-Date.now(); if(ms<=0)return null;
+  const h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000);
+  return h+'h '+m+'m left';
+}
+function render(){
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  const list=items.filter(i=>!q||i.code.toLowerCase().includes(q)||i.user.toLowerCase().includes(q));
+  document.getElementById('count').textContent=list.length+' live code(s)';
+  document.getElementById('grid').innerHTML=list.map(i=>
+   '<div class="card"><div class="code">'+esc(i.code)+'</div>'+
+   '<div class="meta">1B tokens both ways<br>by '+esc(i.user)+' · '+esc(i.left)+'</div>'+
+   '<button class="copy" onclick="copyCode(this,\''+esc(i.code)+'\')">Copy code</button></div>').join('')
+   ||'<p class="sub">No live codes right now. Submit yours!</p>';
+}
+function copyCode(btn,code){
+  navigator.clipboard.writeText(code).then(()=>{btn.textContent='Copied!';setTimeout(()=>btn.textContent='Copy code',1500)});
+}
+document.getElementById('q').addEventListener('input',render);
+fetch('https://api.github.com/repos/'+REPO+'/issues?state=open&per_page=100&sort=created&direction=desc')
+ .then(r=>r.json()).then(data=>{
+   const seen=new Set(); items=[];
+   (Array.isArray(data)?data:[]).forEach(issue=>{
+     if(issue.pull_request)return;
+     const code=extract(issue); if(!code||seen.has(code))return;
+     const l=left(issue.created_at); if(!l)return;
+     seen.add(code);
+     items.push({code,user:issue.user&&issue.user.login||'community',left:l,created:issue.created_at});
+   });
+   render();
+ }).catch(()=>{document.getElementById('count').textContent='Could not load codes. Please refresh.'});
+</script></body></html>
