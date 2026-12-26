@@ -2,6 +2,8 @@
 
 Free community referral code sharing board. Browse, copy, upvote and submit Muse AI referral codes. Codes stay live for 48 hours.
 
+![Muse AI Referral Hub website preview](preview.svg)
+
 ## Live Website
 
 **Website:** https://muse.ai/s/meuse-ai-referral-hub-sxr6xfxtuhxv6xl0/J5y2XSxLBpAZy1TNgbXxfRSo5RHOmuIzUMKSutLbjBo
