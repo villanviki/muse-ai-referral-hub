@@ -8,8 +8,6 @@ Free community referral code sharing board. Browse, copy, upvote and submit Muse
 
 **Website:** https://muse.ai/s/meuse-ai-referral-hub-sxr6xfxtuhxv6xl0/J5y2XSxLBpAZy1TNgbXxfRSo5RHOmuIzUMKSutLbjBo
 
-**GitHub Pages:** https://villanviki.github.io/muse-ai-referral-hub/
-
 **Telegram Channel:** https://t.me/museaireferralhub
 
 **Submit your code:** https://t.me/museaireferralbot
